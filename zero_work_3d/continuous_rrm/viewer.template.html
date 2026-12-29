@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>连续重排后的物质磁面 · Case B</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142f43;font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1410px;width:95%;margin:22px auto 30px}
+a{color:#026d68;text-underline-offset:4px}header,.split,.tools,.items,.numbers,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+small,.hint,footer,output{color:#526b7d}h1,h2,p{margin:0}h1{font-size:clamp(21px,2.3vw,31px);letter-spacing:-.5px}h2{font-size:17px}small{font-size:12px;letter-spacing:1.4px}
+header{padding:0 3px 16px}button{font:inherit;border:1px solid #dae5e8;border-radius:6px;padding:6px 12px;background:#fff;cursor:pointer;color:#1f4157}button[aria-pressed=true]{color:white;background:#086f69;border-color:#086f69}button:hover{border-color:#16837b}.tools,.box,.numbers{background:white;border:1px solid #dbe6e9;border-radius:11px}.tools{padding:11px 15px}.items{justify-content:flex-start;gap:6px}.number{color:#006961;font-size:21px;font-weight:650;font-variant-numeric:tabular-nums;margin-left:8px}
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-top:14px}.box{min-width:0;overflow:hidden}.split{padding:14px 16px 0}.hint{font-size:13px;line-height:1.65}.mini button{padding:4px 8px;font-size:13px}
+canvas{display:block;width:100%;height:clamp(300px,27vw,400px)}#scene{touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#slice{flex:1;min-width:80px;accent-color:#00756c}
+.line{display:flex;align-items:center;gap:12px;border-top:1px solid #e0e9ef;padding:12px 16px;min-height:60px;flex-wrap:wrap;font-size:14px}
+.line output{font-variant-numeric:tabular-nums;min-width:85px}#layers button{padding:4px 8px;font-size:13px}#layers button[aria-pressed=true]{background:var(--c);border-color:var(--c)}#layers button:before{content:'●';color:var(--c);margin-right:5px}
+#layers button[aria-pressed=true]:before{color:white}.notes{padding:16px 20px}.notes h2{margin-bottom:8px}.notes p{margin-top:10px;line-height:1.8;color:#3b5669}.notes b{color:#103848}.numbers{padding:0;border:0;gap:15px}.numbers div{font-size:13px;color:#647989}.numbers strong{display:block;color:#143f53;font-size:21px;font-variant-numeric:tabular-nums}#profile{height:200px}
+footer{font-size:13px;margin-top:13px;padding:0 4px}input{accent-color:#08766d}.viewopts{padding:4px 16px 9px;display:flex;gap:16px;align-items:center;font-size:13px;color:#526b7d}label{cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.split,.line,.tools{padding-left:11px;padding-right:11px}.tools button{font-size:14px;padding:6px 8px}.viewopts{flex-wrap:wrap;gap:7px}main{margin:12px auto}header{gap:6px}#scene{height:clamp(225px,45vw,360px)}#cut{height:clamp(285px,58vw,365px)}#layers{gap:6px}h2{font-size:16px}.notes{padding:14px}.line{gap:8px}footer{gap:4px}.grid{gap:10px;margin-top:10px}.numbers{gap:8px}.numbers strong{font-size:18px}}
+.scope{display:flex;gap:5px;align-items:center}.scope button{font-weight:550}
+#labels{display:grid;gap:7px;align-content:center;min-height:96px}
+#layers{gap:5px}#layers button{font-variant-numeric:tabular-nums;padding:4px 7px}
+#layers button[hidden]{display:none}.stat{margin-left:auto;font-variant-numeric:tabular-nums}
+#lineinfo{min-height:2.8em}.viewopts{flex-wrap:wrap;gap:7px 13px}
+#scene,#cut{height:clamp(315px,30vw,450px)}.slicearea{display:flex;flex-direction:column}.slicearea>.line{margin-top:auto}
+@media(max-width:950px){#scene{height:clamp(220px,51vw,395px)}#cut{height:clamp(315px,76vw,400px)}.stat{margin-left:0}#labels{min-height:0}#layers{gap:5px}#layers button{padding:4px 6px}.tools{gap:7px}.tools button{padding:5px 7px;font-size:13px}}
+</style></head><body><main>
+<header><div><small>CASE B　/　M3D-C1　 ·　固定圆壁　 ·　L<sub>z</sub> = 4πa</small>
+<h1>连续重排后的三维物质磁面</h1></div><a href="report.html">查看计算和守恒检验 ↗</a></header>
+<div class="tools"><div class="items"><button data-mode="start">三维起点</button><button data-mode="smooth">12 轮 · 较缓剖面</button><button data-mode="energy">14 轮 · 较低势能</button></div><div class="scope"><button id="column">全柱含外壁</button><button id="core">放大共振核</button></div><div>每周期势能降低 <span class="number" id="gain"></span></div></div>
+<div class="grid"><section class="box">
+<div class="split"><h2 id="label">共振核内的一张物质磁面</h2><div class="mini items"><button id="iso">斜视</button><button id="side">侧视</button><button id="end">沿轴看</button></div></div>
+<canvas id="scene" aria-label="可旋转的螺旋物质磁面"></canvas>
+<div class="viewopts"><label><input id="real" type="checkbox">真实长宽比</label><label><input id="line" type="checkbox" checked>磁力线</label><label><input id="grid" type="checkbox" checked>截面环</label><span class="hint">拖动旋转，滚轮缩放</span></div>
+<div class="line" id="labels"><div class="items"><b>按初始 r₀ / a 选面</b><span id="stats" class="stat hint"></span></div><div class="items" id="layers"></div></div></section>
+<section class="box slicearea"><div class="split"><h2>横截面</h2><span class="hint" id="turn"></span></div>
+<canvas id="cut" aria-label="原始标签定义的多层嵌套磁面截面"></canvas><div class="viewopts"><span class="hint" id="cutnote"></span></div>
+<div class="line"><label for="slice">Z / L<sub>z</sub></label><input id="slice" type="range" min="0" max="1000" value="160"><output id="where"></output></div></section></div>
+<div class="grid"><section class="box"><div class="split"><h2>双叶长轴附近的压强</h2><div class="mini items"><button id="full">全半径</button><button id="near">放大核边缘</button></div></div>
+<canvas id="profile" aria-label="穿越共振核边缘的压强曲线"></canvas>
+<div class="viewopts"><span class="hint" id="how"></span></div></section>
+<section class="box notes"><div class="numbers"><div>剩余力 RMS<strong id="force"></strong></div><div>相对剩余力<strong id="rel"></strong></div><div>最大 |∇p|<strong id="grad"></strong></div></div>
+<p id="note"></p><p class="hint" id="lineinfo"></p></section></div>
+<footer><span>初始 r₀ = 0.25a 标记共振核边缘。最外层磁面与固定圆壁重合，R = a。力和压强梯度单位为 B*²/(μ₀a)。</span><a href="column.png">全柱截面对比 ↗</a><a href="profiles.png">核内细节与压强 ↗</a></footer>
+</main><script>
+const A=@DATA@;
+const $=s=>document.getElementById(s),pi=Math.PI,L=pi*4,cols=['#765497','#c35625','#007c73','#365ca0','#397eae','#257998','#447584','#526c94','#5e788d','#77878f','#183c58'],ink='#153e53',gold='#ce8400';
+const last=A.smooth.layers.length-1;
+let mode='smooth',idx=2,yaw=1.05,tilt=.36,zoom=1,cut=.16,closeup=true,drag=null,waiting=0,whole=true,coreIdx=2;
+const rot=([x,y],a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function context(id){
+ let e=$(id),w=e.clientWidth,h=e.clientHeight,rate=Math.max(1.6,Math.min(3,devicePixelRatio||1));
+ if(e.width!==Math.round(w*rate)||e.height!==Math.round(h*rate)){e.width=Math.round(w*rate);e.height=Math.round(h*rate)}
+ let g=e.getContext('2d');g.setTransform(rate,0,0,rate,0,0);g.clearRect(0,0,w,h);g.lineCap='round';g.lineJoin='round';return [g,w,h]
+}
+function stroke(g,p,c,l=1,dash=[],fill=''){
+ g.beginPath();p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(fill){g.closePath();g.fillStyle=fill;g.fill()}g.strokeStyle=c;g.lineWidth=l;g.setLineDash(dash);g.stroke();g.setLineDash([])
+}
+function txt(g,text,x,y,fill=ink,align='center',size=12){g.fillStyle=fill;g.textAlign=align;g.textBaseline='middle';g.font='500 '+size+'px system-ui, sans-serif';g.fillText(text,x,y)}
+function dot(g,p,r,c){g.beginPath();g.arc(p[0],p[1],r,0,2*pi);g.fillStyle=c;g.fill();g.strokeStyle='white';g.lineWidth=1.2;g.stroke()}
+const points=(n,f)=>Array.from({length:n+1},(_,j)=>f(j/n));
+// Return physical transverse coordinates. A constant u follows B only in the core.
+function fieldPoint(D,t){
+ if(!D.trace)return rot(D.ring[0],pi*t);
+ const f=t*(D.trace.length-1),lo=Math.floor(f),hi=Math.min(lo+1,D.trace.length-1);
+ return D.trace[lo].map((x,i)=>x+(f-lo)*(D.trace[hi][i]-x))
+}
+function scene(){
+ const [g,w,h]=context('scene'),compression=$('real').checked?1:whole?2:4,zlen=L/compression,diam=whole?2.01:1.01;
+ const C=Math.cos(yaw),S=Math.sin(yaw),c=Math.cos(tilt),s=Math.sin(tilt);
+ const scale=zoom*Math.min((w-44)/(zlen*Math.abs(S)+diam*Math.abs(C)),(h-43)/(zlen*Math.abs(C*s)+diam*Math.hypot(S*s,c)));
+ function physical([x,y],t){
+    const z=(t-.5)*zlen;
+    return [w/2+scale*(z*S-x*C),h/2-scale*(z*C*s+x*S*s+y*c),z*C*c+x*S*c-y*s];
+ }
+ const proj=(p,t)=>physical(rot(p,pi*t),t);
+ const D=A[mode].layers[idx],base=D.mesh,color=cols[idx];
+ const ring=(t,full=false)=>(full?D.ring:base).map(p=>proj(p,t));
+ const wall=(t)=>A[mode].layers[last].mesh.map(p=>physical(p,t));
+ const loop=(p,col,width)=>stroke(g,[...p,p[0]],col,width);
+ // The outermost surface is circular. Draw only its silhouette and rings to
+ // keep inner layers visible. Axial silhouette generators are not field lines.
+ if(whole&&idx!==last){
+   const edge=wall(0),dist=p=>S*(p[1]-h/2)+C*s*(p[0]-w/2);
+   const ends=wall(1);
+   for(const sign of [-1,1]){
+     let k=0;
+     edge.forEach((p,i)=>{if(sign*dist(p)>sign*dist(edge[k]))k=i});
+     stroke(g,[edge[k],ends[k]],'#486d85aa',1.25);
+   }
+   for(const t of [0,1])loop(wall(t),'#486d85b8',1.35);
+   if($('grid').checked)for(let j=1;j<4;j++)loop(wall(j/4),'#7392a340',.8);
+   if($('grid').checked)for(const i of [5,6,7,8]){
+     if(i>idx)loop(A[mode].layers[i].mesh.map(p=>proj(p,cut)),cols[i]+'85',.9)
+   }
+ }
+ const J=75,n=base.length;
+ const rows=points(J,t=>ring(t)),faces=[];
+ for(let j=0;j<J;j++)for(let i=0;i<n;i++){
+   const k=(i+1)%n,a=rows[j][i],b=rows[j][k],d=rows[j+1][i],e=rows[j+1][k];
+   const u=b.map((v,r)=>v-a[r]),v=d.map((v,r)=>v-a[r]);
+   const X=u[1]*v[2]-u[2]*v[1],Y=u[2]*v[0]-u[0]*v[2],Z=u[0]*v[1]-u[1]*v[0];
+   const light=Math.abs((.24*X-.71*Y+.66*Z)/(Math.hypot(X,Y,Z)||1));
+   faces.push([(a[2]+b[2]+e[2]+d[2])/4,a,b,e,d,light])
+ }
+ faces.sort((a,b)=>a[0]-b[0]);
+ const baseRGB=[1,3,5].map(n=>parseInt(color.slice(n,n+2),16));
+ for(const [,a,b,e,d,f] of faces){
+   const k=.24+.7*f,rgb=baseRGB.map(x=>Math.round(245+(x-245)*k)),css='rgb('+rgb.join(',')+')';
+   g.fillStyle=css;g.strokeStyle=css;g.lineWidth=.65;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(e[0],e[1]);g.lineTo(d[0],d[1]);g.closePath();g.fill();g.stroke()
+ }
+ stroke(g,[proj([0,0],0),proj([0,0],1)],'#3454678c',1.1,[5,5]);
+ if($('grid').checked)for(let j=0;j<=10;j++){const q=ring(j/10);stroke(g,[...q,q[0]],j===0||j===10?color:ink+'45',j===0||j===10?1.15:.7)}
+ const q=ring(cut,true);
+ stroke(g,q,'#ffffffdf',3.6);stroke(g,q,color,1.8);
+ if(whole&&idx!==last)loop(wall(cut),'#183c58bf',1.25);
+ if($('line').checked){let line=points(D.trace?D.trace.length-1:200,t=>physical(fieldPoint(D,t),t));stroke(g,line,'#ffffffce',3.7);stroke(g,line,gold,2);dot(g,physical(fieldPoint(D,cut),cut),4.1,gold)}
+ txt(g,compression===1?'真实比例':'轴向显示比例 1∶'+compression,13,h-12,'#5b7486','left',11);
+ if(whole)txt(g,'最外层磁面  R = a',w-13,h-12,cols[last],'right',11);
+}
+function section(){
+ const [g,w,h]=context('cut'),limit=whole?1:.5,scale=Math.min(w-57,h-44)/(2.04*limit);
+ const pt=p=>{let [x,y]=rot(p,pi*cut);return [w*.5+x*scale,h*.5-y*scale]};
+ const pt0=([x,y])=>[w*.5+x*scale,h*.5-y*scale];
+ for(let j=-2;j<=2;j++){
+   let x=j*(whole?.5:.2);
+   for(let path of [[[x,-limit],[x,limit]],[[-limit,x],[limit,x]]])stroke(g,path.map(pt0),j?'#e5edef':'#c9d9df',1)
+   txt(g,x.toFixed(1),w*.5+x*scale,h*.5+scale*limit+12,'#567486','center',10.5);
+   txt(g,x.toFixed(1),w*.5-scale*limit-5,h*.5-x*scale,'#567486','right',10.5)
+ }
+ for(let i=whole?last:3;i>=0;i--){
+   const q=A[mode].layers[i].ring.map(pt);
+   stroke(g,q,cols[i]+(i===idx||i===last?'ff':i>3?'99':'bd'),i===idx?2.45:i===last?1.8:1,[],cols[i]+(i===idx?'0f':i>3?'03':'07'))
+ }
+ stroke(g,A[mode].layers[idx].ring.map(pt),cols[idx],whole?1.8:2.35)
+ const ray=mode==='smooth'&&idx===2;
+ if(ray){
+  const ptRay=r=>pt(rot([r,0],A.ray.u_ray/2));
+  stroke(g,[ptRay(0),ptRay(.499)],'#162d46',1,[4,3]);
+  for(let r of A.ray.intersections)dot(g,ptRay(r),4.0,'#142d46');
+ }
+ $('cutnote').textContent=ray?'同一张面与射线相交三次，R/a = '+A.ray.intersections.map(r=>r.toFixed(3)).join('、'):idx===last?'最外圈是固定壁上的磁面，所有截面的半径都为 a。':'粗线对应所选的物质磁面'+($('line').checked?'，金点为磁力线交点。':'。');
+ dot(g,pt([0,0]),2.7,ink);
+ if($('line').checked)dot(g,pt0(fieldPoint(A[mode].layers[idx],cut)),4.3,gold);
+ txt(g,'y/a',w*.5,h*.5-limit*scale-11,'#577585','center',11);
+ txt(g,'x/a',w*.5+limit*scale+6,h*.5,'#577585','left',11)
+}
+function profile(){
+ const [g,w,h]=context('profile'),l=51,r=w-17,top=21,b=h-34,e=A[mode].edge;
+ const xmin=closeup?-1.5:0,xmax=closeup?1.5:1,ymin=closeup?.018:0,ymax=closeup?.048:.052;
+ const X=x=>l+(r-l)*(x-xmin)/(xmax-xmin),Y=y=>b-(b-top)*(y-ymin)/(ymax-ymin);
+ for(const y of closeup?[.02,.025,.03,.035,.04,.045]:[0,.01,.02,.03,.04,.05]){
+   stroke(g,[[l,Y(y)],[r,Y(y)]],'#dfebee');txt(g,y.toFixed(3),l-7,Y(y),'#476779','right',11)
+ }
+ for(let j=0;j<=(closeup?6:5);j++){
+  let x=closeup?-1.5+j*.5:j*.2;txt(g,x.toFixed(1),X(x),b+13,'#476779','center',11)
+ }
+ const x0=X(closeup?0:e);stroke(g,[[x0,top],[x0,b]],'#678492',1.15,[4,4]);
+ txt(g,'核边缘',x0+6,top+4,'#567486','left',11);
+ txt(g,'p',l-12,10);txt(g,closeup?'距核边缘 / mm':'R / a',r,h-6,ink,'right',11);
+ g.save();g.beginPath();g.rect(l,top,r-l,b-top);g.clip();
+ for(let k of (mode==='start'?['start']:['start',mode])){
+    stroke(g,A[k].profile.map(([x,p])=>[X(closeup?1e3*(x-A[k].edge):x),Y(p)]),k==='start'&&mode!==k?'#99a9b6':mode==='energy'?cols[1]:cols[2],k===mode?2.65:1.65)
+ }
+ g.restore()
+}
+function update(){
+ let v=A[mode];$('gain').textContent=v.release.toFixed(3)+' J';$('force').textContent=(v.force*1e4).toFixed(3)+' × 10⁻⁴';$('rel').textContent=(100*v.relative).toFixed(4)+'%';$('grad').textContent=v.grad.toFixed(2);
+ const D=v.layers[idx],end=fieldPoint(D,1),turn=Math.atan2(end[1],end[0])*180/pi;
+ $('label').textContent=idx===last?'最外层磁面　R = a':(idx===3?'共振核边缘':idx>3?'剪切区磁面':'核内磁面')+'　r₀ = '+D.r+'a';
+ $('turn').textContent='双叶截面转角 '+(cut*180).toFixed(1)+'°';$('where').textContent=cut.toFixed(3)+' 周期';
+ $('stats').textContent='q₀ = '+Number(D.q.toFixed(4))+'　'+(idx===last?'R / a = 1，固定圆壁':'R / a ∈ ['+D.interval.map(x=>x.toFixed(D.r>=.8?6:4)).join(', ')+']');
+ $('lineinfo').textContent=D.trace?'核外有磁剪切。所选面上的一条磁力线从正 x 轴出发，一个轴向周期内转过约 '+turn.toFixed(2)+'°。'+(idx===last?'圆壁上 Bᵣ = 0，磁力线沿壁面前进。':'双叶截面在同一段内转过 180°。'):'共振核内 q₀ = 2。磁力线随双叶截面一起转动，一个轴向周期转过 180°，两个周期闭合。';
+ $('note').innerHTML=mode==='smooth'?'<b>十二轮后，内层磁面在双叶内折返。</b> 每张面仍连续闭合。压强在核边缘连续，峰值梯度显著下降。这个状态还有降能方向。':mode==='energy'?'<b>十四轮后，内层折返更深。</b> 相比十二轮分支，多释放 7.087 J，压强梯度峰值约大 4.96 倍，绝对剩余力也更大。':'<b>原三维起点已有旋转双叶。</b> 此时每张物质磁面在同一条径向射线上只出现一次，尖端的面间距很小。';
+ $('how').textContent=(mode==='start'?'显示三维起点。':'灰线为三维起点。')+(closeup?'各状态以自己的核边缘为零点。':'虚线为当前核边缘。')+'剖面方向随截面旋转，u = 0.00205。';
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+ document.querySelectorAll('#layers button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===idx);b.hidden=!whole&&i>3});
+ $('core').setAttribute('aria-pressed',!whole);$('column').setAttribute('aria-pressed',whole);
+ $('near').setAttribute('aria-pressed',closeup);$('full').setAttribute('aria-pressed',!closeup);
+ if(!waiting)waiting=requestAnimationFrame(()=>{waiting=0;scene();section();profile();document.body.dataset.ready=mode})
+}
+A.smooth.layers.forEach(({r},j)=>{let b=document.createElement('button');b.textContent=j===last?'1.00 外壁':j===3?'0.25 核缘':r;b.style.setProperty('--c',cols[j]);b.onclick=()=>{idx=j;if(idx<=3)coreIdx=idx;update()};$('layers').appendChild(b)});
+$('core').onclick=()=>{whole=false;idx=coreIdx;zoom=1;update()};
+$('column').onclick=()=>{whole=true;zoom=1;update()};
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update()});
+$('slice').oninput=e=>{cut=e.target.value/1000;update()};$('near').onclick=()=>{closeup=true;update()};$('full').onclick=()=>{closeup=false;update()};
+for(const name of ['line','real','grid'])$(name).onchange=update;
+for(const [id,a,t] of [['iso',1.05,.36],['side',pi/2,0],['end',0,0]])$(id).onclick=()=>{yaw=a;tilt=t;zoom=1;update()};
+$('scene').onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,tilt];e.currentTarget.setPointerCapture(e.pointerId)};
+$('scene').onpointermove=e=>{if(drag){yaw=drag[2]+(e.clientX-drag[0])*.009;tilt=Math.max(-1.55,Math.min(1.55,drag[3]+(e.clientY-drag[1])*.009));update()}};
+$('scene').onpointerup=$('scene').onpointercancel=()=>drag=null;
+$('scene').onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));update()};
+window.onresize=update;update()
+</script></body></html>

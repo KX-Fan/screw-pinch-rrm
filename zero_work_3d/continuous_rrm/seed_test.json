@@ -1,0 +1,143 @@
+{
+  "convention": "delta_W_J = W_after - W_before, fixed field, no relaxation",
+  "mesh_order": [
+    "radial Lobatto order",
+    "angular points on [0, pi]",
+    "split"
+  ],
+  "same_shape_42": "Prediction only, W42 - W21 = 3 E_R,21, no reoptimization",
+  "core": {
+    "x_range": [
+      0,
+      0.0625
+    ],
+    "b2_derivative_lower_bound": 0.3702543117656782,
+    "b_endpoints": [
+      1.0,
+      1.0160315748351525
+    ],
+    "sigma_endpoints": [
+      0.05,
+      0.029055490269163375
+    ]
+  },
+  "first_actions": {
+    "smooth": [
+      0,
+      [
+        [
+          -0.119,
+          1
+        ],
+        [
+          0.081,
+          2
+        ]
+      ]
+    ],
+    "energy": [
+      0,
+      [
+        [
+          -0.124,
+          1
+        ]
+      ]
+    ]
+  },
+  "max_grid_difference_J": 6.30961949354969e-12,
+  "checks": [
+    {
+      "mesh": [
+        14,
+        512,
+        1
+      ],
+      "cylinder": {
+        "initial_release_J": 3.7515090210522576e-10,
+        "actions": {
+          "smooth": {
+            "delta_W_J": 1.1406010590664253,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": 1.1406010590625144,
+            "sigma_moment_error": 3.6953887734983524e-17
+          },
+          "energy": {
+            "delta_W_J": 0.8565279717906108,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": 0.8565279717866833,
+            "sigma_moment_error": 3.377400209502502e-17
+          }
+        }
+      },
+      "seed_72": {
+        "initial_release_J": 163.89474084869832,
+        "actions": {
+          "smooth": {
+            "delta_W_J": -4.162948202487371,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": -4.16294820249442,
+            "sigma_moment_error": 3.747659415068122e-17
+          },
+          "energy": {
+            "delta_W_J": -4.913434808254436,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": -4.913434808260863,
+            "sigma_moment_error": 3.918315728975751e-17
+          }
+        },
+        "same_shape_42_prediction": {
+          "radial_energy_21_J": 4.4084030323742605,
+          "extra_energy_J": 13.225209097122782,
+          "release_from_cylinder_J": 150.66953175157553
+        }
+      }
+    },
+    {
+      "mesh": [
+        18,
+        832,
+        2
+      ],
+      "cylinder": {
+        "initial_release_J": 1.9793716266193854e-10,
+        "actions": {
+          "smooth": {
+            "delta_W_J": 1.1406010590612898,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": 1.1406010590645608,
+            "sigma_moment_error": 1.8540336742246505e-17
+          },
+          "energy": {
+            "delta_W_J": 0.8565279717855183,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": 0.8565279717888662,
+            "sigma_moment_error": 1.5065835268877297e-17
+          }
+        }
+      },
+      "seed_72": {
+        "initial_release_J": 163.89474084825997,
+        "actions": {
+          "smooth": {
+            "delta_W_J": -4.162948202493681,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": -4.162948202492355,
+            "sigma_moment_error": 1.8553108517685602e-17
+          },
+          "energy": {
+            "delta_W_J": -4.913434808258415,
+            "delta_magnetic_J": 0.0,
+            "flux_cost_J": -4.913434808258137,
+            "sigma_moment_error": 1.4910342420666276e-17
+          }
+        },
+        "same_shape_42_prediction": {
+          "radial_energy_21_J": 4.408403032375294,
+          "extra_energy_J": 13.225209097125884,
+          "release_from_cylinder_J": 150.6695317511341
+        }
+      }
+    }
+  ]
+}

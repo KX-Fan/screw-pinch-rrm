@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.log
+.pytest_cache/
+.env
+.env.*
+state_smooth.npz
+zero_work_3d/results/C/view_*.npz
